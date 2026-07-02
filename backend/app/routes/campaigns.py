@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException
 from bson import ObjectId
+from fastapi import APIRouter, HTTPException
 
 from app.db.mongo import companies_collection
 from app.graph.dispatch_graph import dispatch_graph
@@ -9,11 +9,23 @@ router = APIRouter()
 
 @router.post("/companies/{company_id}/trigger-campaign")
 async def trigger_campaign(company_id: str):
-    """Kicks off the Dispatch graph: fetch PENDING leads for this company,
-    place outbound Vapi calls, mark them CALL_INITIATED."""
-    company = await companies_collection().find_one({"_id": ObjectId(company_id)})
-    if not company:
-        raise HTTPException(status_code=404, detail="Company not found")
+    """
+    Starts the Dispatch Graph for the selected company.
+    """
+
+    company = await companies_collection.find_one(
+        {
+            "_id": ObjectId(company_id)
+            if ObjectId.is_valid(company_id)
+            else company_id
+        }
+    )
+
+    if company is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Company not found",
+        )
 
     result = await dispatch_graph.ainvoke(
         {
@@ -24,7 +36,7 @@ async def trigger_campaign(company_id: str):
     )
 
     return {
+        "success": True,
         "calls_triggered": result.get("calls_triggered", 0),
         "errors": result.get("errors", []),
-        "pending_count": len(result.get("pending_customers", [])),
     }

@@ -1,20 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  background: #0a0a0f;
-  color: #e2e8f0;
-  font-family: "Inter", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background: #08090B;
+  color: #F6F2EA;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
 }
 
-::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 2px; }
+* {
+  box-sizing: border-box;
+}
 
-.drawer-enter { transform: translateX(100%); }
-.drawer-enter-done { transform: translateX(0); transition: transform 0.25s cubic-bezier(.32,.72,0,1); }
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2E2F35;
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C1885A;
+}
+
+/* Panel: hairline border via subtle background shift + inner ring, no heavy outlines */
+.panel {
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0));
+  background-color: #101114;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.panel-raised {
+  background-color: #15161A;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.hairline {
+  border-color: rgba(255,255,255,0.07);
+}
+
+.copper-text {
+  color: #D6A876;
+}
+
+.font-display {
+  font-family: "Fraunces", serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Ambient motion background */
+@keyframes drift-a {
+  0%   { transform: translate3d(-4%, -6%, 0) scale(1); }
+  50%  { transform: translate3d(6%, 4%, 0) scale(1.12); }
+  100% { transform: translate3d(-4%, -6%, 0) scale(1); }
+}
+@keyframes drift-b {
+  0%   { transform: translate3d(5%, 6%, 0) scale(1.05); }
+  50%  { transform: translate3d(-6%, -3%, 0) scale(0.95); }
+  100% { transform: translate3d(5%, 6%, 0) scale(1.05); }
+}
+@keyframes drift-c {
+  0%   { transform: translate3d(0%, 4%, 0) scale(1); }
+  50%  { transform: translate3d(3%, -5%, 0) scale(1.08); }
+  100% { transform: translate3d(0%, 4%, 0) scale(1); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.85; }
+}
+@keyframes scan-y {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.orb-a { animation: drift-a 26s ease-in-out infinite; }
+.orb-b { animation: drift-b 32s ease-in-out infinite; }
+.orb-c { animation: drift-c 22s ease-in-out infinite; }
+
+/* Live Demo Mode: voice waveform bars */
+@keyframes waveform {
+  0%, 100% { height: 3px; opacity: 0.5; }
+  50% { height: 12px; opacity: 1; }
+}
+.waveform-bar {
+  animation: waveform 0.9s ease-in-out infinite;
+}
+
+/* Live Demo Mode: soft pulse for "live" badges/rows */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.soft-pulse {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-a, .orb-b, .orb-c { animation: none; }
+  .twinkle-dot { animation: none !important; }
+  .waveform-bar { animation: none !important; height: 6px !important; }
+  .soft-pulse { animation: none !important; }
+}
