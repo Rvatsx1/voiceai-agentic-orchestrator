@@ -1,4 +1,8 @@
-const BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+const API_ROOT =
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://voiceai-agentic-orchestrator.onrender.com";
+
+const BASE = `${API_ROOT}/api`;
 
 async function req(path, opts = {}) {
   const res = await fetch(`${BASE}${path}`, {
